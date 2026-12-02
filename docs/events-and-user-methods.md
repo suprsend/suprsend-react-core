@@ -16,3 +16,36 @@ suprSendClient.user.addEmail('noone@example.com'); // user method
 ```
 
 Detailed documentation of events and user methods is available [here](https://docs.suprsend.com/docs/js-events-and-user-methods).
+
+### Set user location
+
+`suprSendClient.user.setLocation` sends the user's current location to SuprSend. The location is recorded against the active tenant (the `tenantId` passed to [SuprSendProvider](../README.md#integration)), or against the `default` tenant if none is set.
+
+```typescript
+import { useEffect } from 'react';
+import { useSuprSendClient } from '@suprsend/react-core';
+
+function LocationTracker() {
+  const suprSendClient = useSuprSendClient();
+
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(async (position) => {
+      const response = await suprSendClient.user.setLocation({
+        lat: position.coords.latitude,
+        lng: position.coords.longitude,
+        accuracy_m: position.coords.accuracy,
+        recorded_at: new Date(position.timestamp).toISOString(),
+        permission: 'while_using',
+      });
+
+      if (response.status === 'error') {
+        console.error(response.error);
+      }
+    });
+  }, [suprSendClient]);
+
+  return null;
+}
+```
+
+`lat` (-90 to 90), `lng` (-180 to 180) and `accuracy_m` (meters, 0 or more) are required. `recorded_at` is an ISO 8601 date string and defaults to the current time. `permission` can be `always`, `while_using` or `denied`. Browsers don't tell `always` and `while_using` apart, so pass `while_using` when access is granted. The `LocationPayload` and `LocationPermission` types are exported from `@suprsend/react-core`. See the [web-sdk docs](https://github.com/suprsend/suprsend-web-sdk/blob/main/docs/events-and-user-methods.md#set-location) for full details.

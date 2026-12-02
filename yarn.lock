@@ -666,6 +666,10 @@
     socket.io-client "^4.8.1"
     zustand "^5.0.1"
 
+"@suprsend/web-sdk@link:../suprsend-web-sdk":
+  version "0.0.0"
+  uid ""
+
 "@types/argparse@1.0.38":
   version "1.0.38"
   resolved "https://registry.yarnpkg.com/@types/argparse/-/argparse-1.0.38.tgz#a81fd8606d481f873a3800c6ebae4f1d768a56a9"

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.6.0
+
+### Added
+
+- `useSuprSendClient().user.setLocation({ lat, lng, accuracy_m, recorded_at?, permission? })` sends the user's location for the active tenant (or the `default` tenant if none is set). `recorded_at` defaults to the current time, and `permission` can be `always`, `while_using` or `denied`. The `LocationPayload` and `LocationPermission` types are exported. [Read more](docs/events-and-user-methods.md#set-user-location).
+
+### Changed
+
+- Upgraded `@suprsend/web-sdk` dependency to `^5.6.0`, which adds `user.setLocation()` ([web-sdk changelog](https://github.com/suprsend/suprsend-web-sdk/blob/main/CHANGELOG.md#560)).
+
+[2.6.0]: https://github.com/suprsend/suprsend-react-core/compare/v2.5.0...v2.6.0
+
 ## 2.5.0
 
 ### Added
