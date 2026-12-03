@@ -4,7 +4,7 @@
 
 ### Added
 
-- `useSuprSendClient().user.setLocation({ lat, lng, accuracy_m, recorded_at?, permission? })` sends the user's location for the active tenant (or the `default` tenant if none is set). `recorded_at` defaults to the current time, and `permission` can be `always`, `while_using` or `denied`. The `LocationPayload` and `LocationPermission` types are exported. [Read more](docs/events-and-user-methods.md#set-user-location).
+- `useSuprSendClient().user.setLocation({ lat, lng, accuracy_m, recorded_at?, permission? })` sends the user's location for the active tenant (or the `default` tenant if none is set). `recorded_at` defaults to the current time, and `permission` can be `always`, `while_using`, `denied`, `restricted`, `prompt` or `unknown`. The `LocationPayload` and `LocationPermission` types are exported. [Read more](docs/events-and-user-methods.md#set-user-location).
 
 ### Changed
 
