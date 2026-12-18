@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.1
+
+### Changed
+
+- Upgraded `@suprsend/web-sdk` dependency to `^5.6.1`, which accepts `granted` as a `permission` value in `user.setLocation()`. Pass `granted`, `denied` or `prompt`, matching what browsers report. The `LocationPermission` type includes `granted`.
+
+[2.6.1]: https://github.com/suprsend/suprsend-react-core/compare/v2.6.0...v2.6.1
+
 ## 2.6.0
 
 ### Added
