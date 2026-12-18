@@ -656,19 +656,15 @@
   resolved "https://registry.yarnpkg.com/@socket.io/component-emitter/-/component-emitter-3.1.2.tgz#821f8442f4175d8f0467b9daf26e3a18e2d02af2"
   integrity sha512-9BCxFwvbGg/RsZK9tjXd8s4UcwR0MWeFQ1XEKIQVVvAGJyINdrqKMcTRyLoK8Rse1GjzLV9cwjWV1olXRWEXVA==
 
-"@suprsend/web-sdk@^5.5.0":
-  version "5.5.0"
-  resolved "https://registry.yarnpkg.com/@suprsend/web-sdk/-/web-sdk-5.5.0.tgz#7d1fc81acb9f4834301eb444f3f4e47250c0efa8"
-  integrity sha512-ubAH00ND6CKW20POOWO1rf6do1jwCaz7bisAo8B9jADQ2y1WQ6V1NILQH4PBTqyVstCfPTNVMuHT+CnLx97mvQ==
+"@suprsend/web-sdk@^5.6.0":
+  version "5.6.0"
+  resolved "https://registry.yarnpkg.com/@suprsend/web-sdk/-/web-sdk-5.6.0.tgz#b2dc2d31cac94129cd409e4b3d6c1660407bf54d"
+  integrity sha512-0m6Tyo1yrT9jYRK5YZJ1UH/JiY9OBOPpWy54588ff84IvoIpb845Vi7ThyxN4lKTUpUA8bz783YXsBFWd/zV1A==
   dependencies:
     jwt-decode "3.1.2"
     mitt "^3.0.1"
     socket.io-client "^4.8.1"
     zustand "^5.0.1"
-
-"@suprsend/web-sdk@link:../suprsend-web-sdk":
-  version "0.0.0"
-  uid ""
 
 "@types/argparse@1.0.38":
   version "1.0.38"
