@@ -23,12 +23,16 @@ Detailed documentation of events and user methods is available [here](https://do
 
 ```typescript
 import { useEffect } from 'react';
-import { useSuprSendClient } from '@suprsend/react-core';
+import { useAuthenticateUser, useSuprSendClient } from '@suprsend/react-core';
 
 function LocationTracker() {
   const suprSendClient = useSuprSendClient();
+  const { authenticatedUser } = useAuthenticateUser();
 
   useEffect(() => {
+    // wait for SuprSendProvider to authenticate the user
+    if (!authenticatedUser) return;
+
     navigator.geolocation.getCurrentPosition(async (position) => {
       const response = await suprSendClient.user.setLocation({
         lat: position.coords.latitude,
@@ -42,10 +46,12 @@ function LocationTracker() {
         console.error(response.error);
       }
     });
-  }, [suprSendClient]);
+  }, [authenticatedUser, suprSendClient]);
 
   return null;
 }
 ```
+
+Call `setLocation` only after the user is authenticated (`authenticatedUser` from [useAuthenticateUser](../README.md#check-for-authenticated-user) is set), else it returns a `VALIDATION_ERROR` response. The SDK doesn't read the location or ask for location permission itself.
 
 `lat` (-90 to 90), `lng` (-180 to 180) and `accuracy_m` (meters, 0 or more) are required. `recorded_at` is an ISO 8601 date string and defaults to the current time. `permission` can be `always`, `while_using`, `denied`, `restricted`, `prompt` or `unknown`. Browsers report only granted, denied or prompt, so pass `while_using` when access is granted. The `LocationPayload` and `LocationPermission` types are exported from `@suprsend/react-core`. See the [web-sdk docs](https://github.com/suprsend/suprsend-web-sdk/blob/main/docs/events-and-user-methods.md#set-location) for full details.
