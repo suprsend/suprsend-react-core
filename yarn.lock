@@ -656,10 +656,10 @@
   resolved "https://registry.yarnpkg.com/@socket.io/component-emitter/-/component-emitter-3.1.2.tgz#821f8442f4175d8f0467b9daf26e3a18e2d02af2"
   integrity sha512-9BCxFwvbGg/RsZK9tjXd8s4UcwR0MWeFQ1XEKIQVVvAGJyINdrqKMcTRyLoK8Rse1GjzLV9cwjWV1olXRWEXVA==
 
-"@suprsend/web-sdk@^5.6.0":
-  version "5.6.0"
-  resolved "https://registry.yarnpkg.com/@suprsend/web-sdk/-/web-sdk-5.6.0.tgz#b2dc2d31cac94129cd409e4b3d6c1660407bf54d"
-  integrity sha512-0m6Tyo1yrT9jYRK5YZJ1UH/JiY9OBOPpWy54588ff84IvoIpb845Vi7ThyxN4lKTUpUA8bz783YXsBFWd/zV1A==
+"@suprsend/web-sdk@^5.6.1":
+  version "5.6.1"
+  resolved "https://registry.yarnpkg.com/@suprsend/web-sdk/-/web-sdk-5.6.1.tgz#c8b272df9a91a54a0dd9873bb3b0f023d57100d6"
+  integrity sha512-wOUW8e7/FI5KMFma3z2/gyEPZprKWNXBspHw7N41jcMlbLO6tgHNQPN8uAOG/CSokFRfeSte8O7vu5FNnL5Y7g==
   dependencies:
     jwt-decode "3.1.2"
     mitt "^3.0.1"
